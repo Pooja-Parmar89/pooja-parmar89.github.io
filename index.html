@@ -8,13 +8,14 @@
 <meta name="keywords" content="Pooja Parmar, Java Full Stack Developer, Spring Boot 3, Java 21, Angular 21, React.js, REST APIs, Spring Security, Microservices, MySQL, SQL Server, INFLIBNET Centre, Gandhinagar">
 <meta name="author" content="Pooja Parmar">
 <meta property="og:title" content="Pooja Parmar — Java Full Stack Developer">
-<meta property="og:description" content="2+ Years of experience building enterprise Java 21, Spring Boot 3, Angular 21 &amp; React.js web applications.">
+<meta property="og:description" content="2+ years of experience building enterprise Java 21, Spring Boot 3, Angular 21 &amp; React.js web applications.">
 <meta property="og:type" content="website">
 
 <!-- Prevent flash of incorrect theme on page load -->
 <script>
   (function() {
-    const savedTheme = localStorage.getItem('pp-portfolio-theme');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('pp-portfolio-theme'); } catch (e) {}
     const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
     const theme = savedTheme || (prefersLight ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
@@ -1024,36 +1025,67 @@
     grid-template-columns: 1.2fr 0.8fr;
     gap: 28px;
   }
-  .cert-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
   }
-  .cert-item {
+  .cert-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 16px 20px;
+    padding: 20px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 18px;
+    min-width: 0;
     box-shadow: var(--shadow-sm);
     transition: border-color 0.2s ease, transform 0.2s ease, var(--theme-ease);
   }
-  .cert-item:hover {
+  .cert-card:hover {
     border-color: var(--accent-border);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
-  .cert-item.aws {
+  .cert-card.featured-cert {
     border-color: var(--accent-border);
     background: linear-gradient(135deg, var(--accent-soft), var(--surface));
   }
-  .cert-left {
+  .cert-card-top {
     display: flex;
     align-items: center;
-    gap: 14px;
+    justify-content: space-between;
+    margin-bottom: 14px;
   }
+  .cert-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+  }
+  .cert-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .cert-btn svg { width: 14px; height: 14px; }
+  .cert-btn:hover { background: var(--accent); color: var(--accent-contrast); }
+  @media (max-width: 560px) {
+    .cert-grid { grid-template-columns: 1fr; }
+  }
+
   .cert-icon {
     width: 38px;
     height: 38px;
@@ -1078,16 +1110,6 @@
     color: var(--text-dim);
     margin-top: 2px;
   }
-  .cert-pill {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    border: 1px solid var(--accent-border);
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
   .strengths-card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -1224,6 +1246,10 @@
     .cta-banner { padding: 40px 20px; }
     .role-rotator { min-width: 0; }
   }
+  .tl-proj { font-weight: 700; font-size: 0.9rem; color: var(--accent); margin: 14px 0 6px; list-style: none; }
+  .tl-proj:first-child { margin-top: 0; }
+  .tl-list .tl-proj::marker { content: ""; }
+  .tl-sub { margin-top: 14px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -1315,7 +1341,7 @@
         </div>
 
         <p class="hero-desc">
-          Full-stack software engineer with <strong>2+ years of professional experience</strong> building scalable, secure enterprise web platforms—architecting RESTful microservices, Spring Security RBAC, dynamic dashboards, and containerized deployments.
+          Software engineer with <strong>2+ years of professional experience</strong> building secure enterprise applications with Java, Spring Boot, REST APIs, Hibernate/JPA and MySQL—specializing in Spring Security (JWT, RBAC, OTP verification), database optimization, and Docker-based deployments.
         </p>
 
         <div class="primary-stack" aria-label="Primary Technologies">
@@ -1332,9 +1358,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             Explore Projects
           </a>
-          <a href="Pooja_Parmar_Software_Developer.pdf" download="Pooja_Parmar_Resume.pdf" class="btn btn-accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Resume
+          <a href="https://drive.google.com/file/d/19Z7Z8o-K8ss3bOJUsO40OdHKqjRhh4Ny/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            View / Download Resume
           </a>
           <a href="#contact" class="btn btn-outline">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1408,9 +1434,9 @@
 
     <div class="about-bento reveal">
       <div class="bento-card">
-        <p>I am a <strong>Java Full Stack Developer</strong> with <strong>2+ years of experience</strong> developing enterprise software solutions and modern web applications using <strong>Java 21, Spring Boot 3, Angular 21, React.js, JavaScript</strong>, and <strong>RESTful APIs</strong>.</p>
-        <p>Currently serving as a Programmer at <strong>INFLIBNET Centre, Gandhinagar</strong>, I design and maintain Spring Boot backend services, optimize database operations using <strong>Hibernate/JPA, MySQL, and SQL Server</strong>, implement granular <strong>Role-Based Access Control (RBAC)</strong>, and integrate third-party APIs.</p>
-        <p>On the frontend, I build responsive, data-driven single-page applications, service cards, and dynamic dashboards with <strong>Angular and React.js</strong>, while containerizing backend services with <strong>Docker</strong> for reliable, consistent deployments.</p>
+        <p>I am a <strong>Java Full Stack Developer</strong> with <strong>2+ years of experience</strong> developing and maintaining enterprise applications using <strong>Java, Spring Boot, RESTful APIs, Hibernate/JPA</strong>, and <strong>MySQL</strong>, with frontend work in <strong>Angular and React.js</strong>.</p>
+        <p>Currently a Programmer at <strong>INFLIBNET Centre</strong>, I build backend services for the iServices and NIRF Data Capturing System platforms, work on <strong>Java 8 → Java 21</strong> and <strong>Spring Boot 2.5 → 3.5.4</strong> migrations, and implement secure authentication and authorization with <strong>Spring Security, JWT, RBAC, and OTP-based verification</strong>.</p>
+        <p>I am skilled in <strong>database optimization</strong> across SQL Server and MySQL, API integration, backend business logic, and <strong>Docker</strong>, with a strong understanding of application security, debugging, production issue analysis, and scalable backend development.</p>
       </div>
 
       <div class="bento-card">
@@ -1420,15 +1446,15 @@
         </div>
         <div class="fact-row">
           <span class="fact-k">Organization</span>
-          <span class="fact-v">INFLIBNET Centre, Gandhinagar</span>
+          <span class="fact-v">INFLIBNET Centre</span>
         </div>
         <div class="fact-row">
           <span class="fact-k">Experience</span>
-          <span class="fact-v">2+ Years (Full-Time + Internships)</span>
+          <span class="fact-v">2+ Years</span>
         </div>
         <div class="fact-row">
           <span class="fact-k">Core Stack</span>
-          <span class="fact-v">Java 21 · Spring Boot 3 · Angular 21 · React</span>
+          <span class="fact-v">Java · Spring Boot · Angular · React.js</span>
         </div>
         <div class="fact-row">
           <span class="fact-k">Education</span>
@@ -1436,7 +1462,7 @@
         </div>
         <div class="fact-row">
           <span class="fact-k">Languages</span>
-          <span class="fact-v">English, Hindi, Gujarati</span>
+          <span class="fact-v">English (Proficient), Hindi &amp; Gujarati (Native)</span>
         </div>
       </div>
     </div>
@@ -1449,16 +1475,17 @@
     <div class="sec-head reveal">
       <span class="sec-tag">02 · Technical Stack</span>
       <h2 class="sec-title">Skills &amp; engineering toolkit</h2>
-      <p class="sec-sub">Filter by layer to inspect my full-stack capabilities across programming languages, backend frameworks, frontend UI, application security, databases, and DevOps tools.</p>
+      <p class="sec-sub">Filter by layer to inspect my capabilities across programming languages, backend frameworks, frontend UI, application security, databases, development practices, and tools.</p>
     </div>
 
     <div class="filter-bar reveal" role="tablist" aria-label="Filter Technical Skills">
-      <button type="button" class="filter-btn active" data-filter="all">All Categories (6)</button>
+      <button type="button" class="filter-btn active" data-filter="all">All Categories (7)</button>
       <button type="button" class="filter-btn" data-filter="programming">Programming</button>
       <button type="button" class="filter-btn" data-filter="backend">Backend</button>
       <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
       <button type="button" class="filter-btn" data-filter="security">Security</button>
       <button type="button" class="filter-btn" data-filter="databases">Databases</button>
+      <button type="button" class="filter-btn" data-filter="practices">Practices</button>
       <button type="button" class="filter-btn" data-filter="tools">Tools</button>
     </div>
 
@@ -1467,15 +1494,16 @@
       <div class="skill-card" data-category="programming">
         <div class="skill-card-head">
           <h3>Programming</h3>
-          <span class="skill-badge">6 Technologies</span>
+          <span class="skill-badge">7 Technologies</span>
         </div>
         <div class="tags">
-          <span class="tag"><i class="devicon-java-plain colored"></i>Java 21</span>
+          <span class="tag"><i class="devicon-java-plain colored"></i>Java</span>
           <span class="tag"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
           <span class="tag"><i class="devicon-python-plain colored"></i>Python</span>
           <span class="tag"><i class="devicon-csharp-plain colored"></i>C#</span>
           <span class="tag"><i class="devicon-php-plain colored"></i>PHP</span>
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>DSA</span>
+          <span class="tag"><i class="devicon-dotnetcore-plain colored"></i>ASP.NET MVC &amp; Core</span>
         </div>
       </div>
 
@@ -1483,7 +1511,7 @@
       <div class="skill-card" data-category="backend">
         <div class="skill-card-head">
           <h3>Backend</h3>
-          <span class="skill-badge">8 Technologies</span>
+          <span class="skill-badge">10 Technologies</span>
         </div>
         <div class="tags">
           <span class="tag"><i class="devicon-spring-plain colored"></i>Spring Boot</span>
@@ -1494,6 +1522,8 @@
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="8" y="14" width="8" height="8" rx="1"/></svg>Microservices</span>
           <span class="tag"><i class="devicon-java-plain colored"></i>JSP</span>
           <span class="tag"><i class="devicon-java-plain colored"></i>Servlets</span>
+          <span class="tag"><i class="devicon-java-plain colored"></i>JDBC</span>
+          <span class="tag"><i class="devicon-java-plain colored"></i>Jakarta EE</span>
         </div>
       </div>
 
@@ -1518,7 +1548,7 @@
       <div class="skill-card" data-category="security">
         <div class="skill-card-head">
           <h3>Security</h3>
-          <span class="skill-badge">8 Technologies</span>
+          <span class="skill-badge">12 Technologies</span>
         </div>
         <div class="tags">
           <span class="tag"><i class="devicon-spring-plain colored"></i>Spring Security</span>
@@ -1529,6 +1559,10 @@
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>CORS</span>
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CSRF</span>
           <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>API Security</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Input Validation</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>SQL Injection Prevention</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>OWASP Top 10</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Secure Audit Logging</span>
         </div>
       </div>
 
@@ -1536,14 +1570,29 @@
       <div class="skill-card" data-category="databases">
         <div class="skill-card-head">
           <h3>Databases</h3>
-          <span class="skill-badge">5 Technologies</span>
+          <span class="skill-badge">4 Technologies</span>
         </div>
         <div class="tags">
           <span class="tag"><i class="devicon-mysql-plain colored"></i>MySQL</span>
           <span class="tag"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
           <span class="tag"><i class="devicon-oracle-original colored"></i>Oracle</span>
           <span class="tag"><i class="devicon-microsoftsqlserver-plain colored"></i>Microsoft SQL Server</span>
-          <span class="tag"><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+        </div>
+      </div>
+
+      <!-- Practices -->
+      <div class="skill-card" data-category="practices">
+        <div class="skill-card-head">
+          <h3>Software Development</h3>
+          <span class="skill-badge">6 Practices</span>
+        </div>
+        <div class="tags">
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>API Integration</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Database Optimization</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Agile/Scrum</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>CI/CD</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>SDLC</span>
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Debugging &amp; Testing</span>
         </div>
       </div>
 
@@ -1551,12 +1600,13 @@
       <div class="skill-card" data-category="tools">
         <div class="skill-card-head">
           <h3>Tools &amp; Platforms</h3>
-          <span class="skill-badge">7 Technologies</span>
+          <span class="skill-badge">8 Technologies</span>
         </div>
         <div class="tags">
           <span class="tag"><i class="devicon-git-plain colored"></i>Git</span>
           <span class="tag"><i class="devicon-azuredevops-plain colored"></i>Azure DevOps</span>
           <span class="tag"><i class="devicon-docker-plain colored"></i>Docker</span>
+          <span class="tag"><i class="devicon-postman-plain colored"></i>Postman</span>
           <span class="tag"><i class="devicon-tomcat-line colored"></i>Apache Tomcat</span>
           <span class="tag"><i class="devicon-eclipse-original colored"></i>Eclipse</span>
           <span class="tag"><i class="devicon-intellij-plain colored"></i>IntelliJ IDEA</span>
@@ -1573,7 +1623,7 @@
     <div class="sec-head reveal">
       <span class="sec-tag">03 · Experience &amp; Education</span>
       <h2 class="sec-title">Career timeline &amp; academics</h2>
-      <p class="sec-sub">Hands-on enterprise software development at INFLIBNET Centre and software engineering internships, grounded in a Master of Computer Application.</p>
+      <p class="sec-sub">Hands-on enterprise software development at INFLIBNET Centre and Java software engineering internships, grounded in a Master of Computer Application.</p>
     </div>
 
     <div class="career-grid reveal">
@@ -1587,14 +1637,23 @@
               <h3 class="tl-role">Programmer (Java Full Stack Developer)</h3>
               <span class="tl-date">08/2024 — Present</span>
             </div>
-            <span class="tl-org">INFLIBNET Centre · Gandhinagar</span>
+            <span class="tl-org">INFLIBNET Centre</span>
             <ul class="tl-list">
-              <li>Developed and maintained <strong>Java and Spring Boot</strong> backend services and <strong>RESTful APIs</strong> for enterprise-level institutional applications.</li>
-              <li>Implemented backend business logic, database operations, and performance optimizations using <strong>Hibernate/JPA and MySQL</strong>.</li>
-              <li>Built responsive, interactive user interfaces using <strong>React.js, Angular</strong>, JavaScript, HTML5, CSS3, and Bootstrap, integrating frontend modules with Spring Boot REST APIs via HTTP services and AJAX/Axios.</li>
-              <li>Engineered <strong>dynamic dashboards</strong>, service cards, <strong>role-based navigation</strong>, and data-driven components for service tracking and reporting.</li>
-              <li>Implemented <strong>Role-Based Access Control (RBAC)</strong> and service-specific authorization workflows across multiple user roles.</li>
-              <li>Containerized backend services using <strong>Docker</strong> to ensure consistent deployments across environments while collaborating with cross-functional teams.</li>
+              <li class="tl-proj">Project 1: iServices – Institutional Services Management Platform</li>
+              <li>Developed and maintained <strong>Java Spring Boot</strong> backend services and <strong>REST APIs</strong> for institutional service management.</li>
+              <li>Worked on migrating legacy applications from <strong>Java 8 and Spring Boot 2.5 to Java 21 and Spring Boot 3.5.4</strong>.</li>
+              <li>Implemented backend business logic, database operations, and API integrations using <strong>Hibernate/JPA and MySQL</strong>.</li>
+              <li>Worked on <strong>role-based access control</strong> for Admin, State Officer, INFLIBNET Nodal Officer, and University Officer.</li>
+              <li>Developed and integrated dashboards, service cards, role-based navigation, and data-driven frontend components using <strong>Angular and React.js</strong>.</li>
+              <li>Optimized database operations and containerized backend services using <strong>Docker</strong>.</li>
+              <li class="tl-proj">Project 2: NIRF – Data Capturing System (DCS)</li>
+              <li>Worked on NIRF registration and pre-registration workflows, including institute registration, profile updates, and administrative operations.</li>
+              <li>Implemented and maintained <strong>OTP-based authentication</strong> workflows, including OTP generation, expiry validation, verification, and email notifications.</li>
+              <li>Worked on institute profile management, Head of Institution and Nodal Officer updates, submission/unsubmission, and discipline-related operations.</li>
+              <li>Optimized <strong>SQL Server</strong> queries, views, and stored procedures to improve application performance.</li>
+              <li>Reduced a database operation's execution time from approximately <strong>31 seconds to 2 seconds</strong> while processing around 8,545 records.</li>
+              <li>Worked on database-level validation and debugging of registration and submission workflows across multiple NIRF databases.</li>
+              <li>Investigated application issues through code debugging, SQL analysis, and application logs to improve reliability.</li>
             </ul>
           </article>
 
@@ -1618,7 +1677,7 @@
               <h3 class="tl-role">Java Software Engineer (Internship)</h3>
               <span class="tl-date">01/2024 — 04/2024</span>
             </div>
-            <span class="tl-org">Knovos India Pvt. Ltd.</span>
+            <span class="tl-org">Knovos India Pvt Ltd</span>
             <ul class="tl-list">
               <li>Worked on a large-scale <strong>eDiscovery and Document Analytics</strong> platform, building scalable components using Java, Spring Boot, Hadoop, Apache Solr, and SQL Server.</li>
               <li>Developed analytics and AI features including image classification, object detection, document clustering, PII extraction, language detection, and sentiment analysis.</li>
@@ -1683,81 +1742,62 @@
     <div class="sec-head reveal">
       <span class="sec-tag">04 · Projects</span>
       <h2 class="sec-title">Featured full-stack applications</h2>
-      <p class="sec-sub">Production-oriented applications built with Java 21, Spring Boot 3, Angular 21, React.js, Spring Security, and relational databases.</p>
+      <p class="sec-sub">Full-stack applications built with Java, Spring Boot, Angular, React.js, Spring Security, and MySQL.</p>
     </div>
 
     <div class="proj-grid reveal">
-      <!-- Project 1: Online Voting System -->
+      <!-- Project 1: Daily-Flow -->
       <article class="proj-card featured">
         <div>
           <div class="proj-header">
             <div>
+              <h3 class="proj-title">Daily-Flow: Full-Stack To-Do &amp; Productivity Manager</h3>
+              <div class="proj-meta">10/2026 — Present · Full-Stack Productivity Application</div>
+            </div>
+            <span class="status-badge badge-wip">◐ In Progress</span>
+          </div>
+          <p class="proj-desc">Full-stack task management application built with Java 21, Spring Boot 3.5, Angular 21, and MySQL, featuring JWT security, recurring tasks, and an interactive productivity dashboard.</p>
+          <ul class="proj-points">
+            <li><strong>Secure Authentication:</strong> JWT-based authentication with Spring Security, BCrypt password hashing, and user-specific data access.</li>
+            <li><strong>Task REST APIs:</strong> CRUD operations with priorities, statuses, categories, due dates, search, filtering, sorting, and pagination.</li>
+            <li><strong>Recurring Tasks:</strong> Daily, weekly, and custom intervals with skip, reschedule, and completion functionality.</li>
+            <li><strong>Productivity Dashboard:</strong> Task statistics, completion rates, overdue and upcoming tasks, weekly charts, and activity tracking.</li>
+            <li><strong>Backend Quality:</strong> Flyway database versioning, centralized exception handling, input validation, and task activity auditing.</li>
+            <li><strong>Angular Frontend:</strong> Standalone components, signals, and reactive forms, with light and dark themes.</li>
+            <li><strong>Tooling:</strong> Docker Compose setup, with Postman and Swagger/OpenAPI for API testing and documentation.</li>
+          </ul>
+        </div>
+        <div class="proj-tech">
+          <span>Java 21</span>
+          <span>Spring Boot 3.5</span>
+          <span>Angular 21</span>
+          <span>MySQL</span>
+          <span>Spring Security</span>
+          <span>JWT</span>
+          <span>Flyway</span>
+          <span>Docker Compose</span>
+          <span>Swagger/OpenAPI</span>
+        </div>
+      </article>
+
+      <!-- Project 2: Online Voting System -->
+      <article class="proj-card">
+        <div>
+          <div class="proj-header">
+            <div>
               <h3 class="proj-title">Online Voting System</h3>
-              <div class="proj-meta">09/2026 — 10/2026 · Full-Stack Security &amp; Election Platform</div>
+              <div class="proj-meta">09/2026 — 10/2026 · Self-Learning Project</div>
             </div>
             <span class="status-badge badge-done">● Completed</span>
           </div>
-          <p class="proj-desc">Full-stack online voting application engineered to securely manage voter authentication, candidate records, election workflows, and tamper-evident login activity auditing.</p>
+          <p class="proj-desc">Full-stack online voting application using Java, Spring Boot, Angular, and MySQL to manage user authentication, voter records, candidates, and election-related operations.</p>
           <ul class="proj-points">
-            <li><strong>Email OTP Verification:</strong> Integrated email-based OTP verification before ballot casting to enforce strong multi-factor voter verification.</li>
-            <li><strong>Spring Security &amp; RBAC:</strong> Implemented authentication and role-based access control to protect voter and administrative endpoints.</li>
-            <li><strong>Voter &amp; Candidate Management:</strong> Built RESTful APIs and responsive Angular 21 views for voter records, candidate profiles, party details, and election operations.</li>
-            <li><strong>Database Auditing &amp; Logging:</strong> Maintained comprehensive database audit trails and login activity logs with timestamps and client information.</li>
-          </ul>
-        </div>
-        <div class="proj-tech">
-          <span>Java 21</span>
-          <span>Spring Boot 3</span>
-          <span>Angular 21</span>
-          <span>MySQL</span>
-          <span>Spring Security</span>
-          <span>REST APIs</span>
-          <span>Email OTP</span>
-          <span>RBAC &amp; Auditing</span>
-        </div>
-      </article>
-
-      <!-- Project 2: Daily Flow Management System -->
-      <article class="proj-card">
-        <div>
-          <div class="proj-header">
-            <div>
-              <h3 class="proj-title">Daily Flow Management System</h3>
-              <div class="proj-meta">Full-Stack Task &amp; Workflow Platform</div>
-            </div>
-            <span class="status-badge badge-wip">◐ Under Development</span>
-          </div>
-          <p class="proj-desc">Structured daily task and workflow management platform designed to streamline team task assignments, priority tracking, and real-time operational visibility.</p>
-          <ul class="proj-points">
-            <li>Daily task management and structured task assignment across team members.</li>
-            <li>Real-time status tracking and priority management for actionable execution.</li>
-            <li>Workflow monitoring and interactive dashboards powered by Angular 21 and Spring Boot 3 REST APIs.</li>
-          </ul>
-        </div>
-        <div class="proj-tech">
-          <span>Java 21</span>
-          <span>Spring Boot 3</span>
-          <span>Angular 21</span>
-          <span>MySQL</span>
-          <span>REST APIs</span>
-        </div>
-      </article>
-
-      <!-- Project 3: Ticket Management System -->
-      <article class="proj-card">
-        <div>
-          <div class="proj-header">
-            <div>
-              <h3 class="proj-title">Ticket Management System</h3>
-              <div class="proj-meta">Issue Tracking &amp; Role-Based Support System</div>
-            </div>
-            <span class="status-badge badge-wip">◐ Under Development</span>
-          </div>
-          <p class="proj-desc">Role-based issue tracking and support ticketing platform built for transparent ticket lifecycle resolution and cross-team accountability.</p>
-          <ul class="proj-points">
-            <li>Ticket creation, agent assignment, priority management, and real-time status tracking.</li>
-            <li>Threaded comments and complete ticket audit history for end-to-end traceability.</li>
-            <li>Secured with Spring Security and role-based dashboards tailored for admins, agents, and users.</li>
+            <li>Designed RESTful APIs for frontend-backend integration and database operations.</li>
+            <li>Implemented authentication and role-based access control using Spring Security.</li>
+            <li>Developed candidate management, including candidate details, party information, and election-related data.</li>
+            <li>Integrated email-based OTP verification to strengthen user verification before voting.</li>
+            <li>Implemented database auditing and login activity logging, including login timestamps and available client information.</li>
+            <li>Designed responsive Angular components integrated with Spring Boot APIs.</li>
           </ul>
         </div>
         <div class="proj-tech">
@@ -1770,19 +1810,19 @@
         </div>
       </article>
 
-      <!-- Project 4: Product Management System -->
+      <!-- Project 3: Product Management System -->
       <article class="proj-card">
         <div>
           <div class="proj-header">
             <div>
               <h3 class="proj-title">Product Management System</h3>
-              <div class="proj-meta">07/2024 · Full-Stack Web Application</div>
+              <div class="proj-meta">07/2024 · Mini Project</div>
             </div>
             <span class="status-badge badge-done">● Completed</span>
           </div>
           <p class="proj-desc">Full-stack product management application with secure authentication (CAPTCHA) and role-based access control (Admin/User) using Java Spring Boot and React.js.</p>
           <ul class="proj-points">
-            <li>Implemented CRUD operations, custom security, and Admin/User role separation.</li>
+            <li>Implemented CRUD operations and custom security.</li>
             <li>Optimized MySQL database integration for scalable and secure web application development.</li>
           </ul>
         </div>
@@ -1794,29 +1834,6 @@
           <span>RBAC &amp; CAPTCHA</span>
         </div>
       </article>
-
-      <!-- Project 5: Community Management System -->
-      <article class="proj-card">
-        <div>
-          <div class="proj-header">
-            <div>
-              <h3 class="proj-title">Community Management System</h3>
-              <div class="proj-meta">06/2023 — 08/2023 · MCA 2nd Semester Group Project</div>
-            </div>
-            <span class="status-badge badge-done">● Completed</span>
-          </div>
-          <p class="proj-desc">Online community platform developed during MCA (2nd Semester) to manage community members, events, and interactions.</p>
-          <ul class="proj-points">
-            <li>Designed and implemented CRUD operations for user management, streamlining member registration, profile updates, and event handling.</li>
-            <li>Utilized Laravel for backend development and MySQL for database management.</li>
-          </ul>
-        </div>
-        <div class="proj-tech">
-          <span>Laravel</span>
-          <span>PHP</span>
-          <span>MySQL</span>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -1826,75 +1843,119 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-tag">05 · Credentials &amp; Strengths</span>
-      <h2 class="sec-title">Certifications &amp; achievements</h2>
+      <h2 class="sec-title">Certifications &amp; core competencies</h2>
+      <p class="sec-sub">Verified credentials and certificates accessible directly via Google Drive.</p>
     </div>
 
     <div class="creds-grid reveal">
-      <div class="cert-list">
-        <div class="cert-item aws">
-          <div class="cert-left">
-            <div class="cert-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5l2-1l2 1l-2-5"/><circle cx="12" cy="9" r="6"/></svg>
+      <div class="cert-grid">
+        <!-- Certificate 1 -->
+        <article class="cert-card featured-cert">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-2 5l2-1l2 1l-2-5"/><circle cx="12" cy="9" r="6"/></svg>
+              </div>
+              <span class="cert-index">01</span>
             </div>
-            <div>
-              <div class="cert-name">AWS Certified Developer – Associate Certification</div>
-              <div class="cert-issuer">Infosys Springboard</div>
-            </div>
+            <h3 class="cert-name">AWS Certified Developer – Associate Certification</h3>
+            <div class="cert-issuer">Infosys Springboard</div>
           </div>
-          <span class="cert-pill">Cloud &amp; Dev</span>
-        </div>
+          <a href="https://drive.google.com/file/d/1AAAPA0r12exxs29yPTB4-BwHdET2XFZW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: AWS Certified Developer – Associate Certification">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
 
-        <div class="cert-item">
-          <div class="cert-left">
-            <div class="cert-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <!-- Certificate 2 -->
+        <article class="cert-card">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="cert-index">02</span>
             </div>
-            <div>
-              <div class="cert-name">Solution Challenge 2026: Build with AI</div>
-              <div class="cert-issuer">H2Skills · Certificate of Participation</div>
-            </div>
+            <h3 class="cert-name">Solution Challenge 2026: Build with AI</h3>
+            <div class="cert-issuer">H2Skills · Certificate of Participation</div>
           </div>
-          <span class="cert-pill">2026 · AI</span>
-        </div>
+          <a href="https://drive.google.com/file/d/1CuHWVr10IlXNTuy7BNWuDpanGs7Chdcf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: Solution Challenge 2026: Build with AI">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
 
-        <div class="cert-item">
-          <div class="cert-left">
-            <div class="cert-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <!-- Certificate 3 -->
+        <article class="cert-card">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <span class="cert-index">03</span>
             </div>
-            <div>
-              <div class="cert-name">Java Machine Learning for Computer Vision</div>
-              <div class="cert-issuer">Infosys Springboard</div>
-            </div>
+            <h3 class="cert-name">Java Machine Learning for Computer Vision</h3>
+            <div class="cert-issuer">Infosys Springboard</div>
           </div>
-          <span class="cert-pill">Java &amp; ML</span>
-        </div>
+          <a href="https://drive.google.com/file/d/1EaFLeitrWHlm4GWVFRrCNS4t5mkl8gGl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: Java Machine Learning for Computer Vision">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
 
-        <div class="cert-item">
-          <div class="cert-left">
-            <div class="cert-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <!-- Certificate 4 -->
+        <article class="cert-card">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="cert-index">04</span>
             </div>
-            <div>
-              <div class="cert-name">Cyber Shadez 2023 IT Quiz</div>
-              <div class="cert-issuer">GLS University</div>
-            </div>
+            <h3 class="cert-name">Cyber Shadez 2023 IT Quiz</h3>
+            <div class="cert-issuer">GLS University</div>
           </div>
-          <span class="cert-pill">2023</span>
-        </div>
+          <a href="https://drive.google.com/file/d/10iMOXKK49PxTLFgyr1naUV3_gUH-RxEN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: Cyber Shadez 2023 IT Quiz">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
 
-        <div class="cert-item">
-          <div class="cert-left">
-            <div class="cert-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <!-- Certificate 5 -->
+        <article class="cert-card">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <span class="cert-index">05</span>
             </div>
-            <div>
-              <div class="cert-name">ExcelR Raising Excellence — ChatGPT and AI Program</div>
-              <div class="cert-issuer">ExcelR</div>
-            </div>
+            <h3 class="cert-name">ExcelR Raising Excellence — ChatGPT and AI Program</h3>
+            <div class="cert-issuer">ExcelR</div>
           </div>
-          <span class="cert-pill">AI Program</span>
-        </div>
+          <a href="https://drive.google.com/file/d/16_OBdxsbn5mW3GleT7MpDkpWNMZxyitw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: ExcelR Raising Excellence — ChatGPT and AI Program">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
+
+        <!-- Certificate 6 -->
+        <article class="cert-card">
+          <div>
+            <div class="cert-card-top">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <span class="cert-index">06</span>
+            </div>
+            <h3 class="cert-name">Vigilance Certificate</h3>
+            <div class="cert-issuer">INFLIBNET Centre</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1DpuKvQQktgd0gZAmBTBjamcidh6vjvNw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-btn" aria-label="View certificate: Vigilance Certificate">
+            <span>View Certificate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
       </div>
 
       <div class="strengths-card">
@@ -1915,7 +1976,7 @@
   <div class="wrap">
     <div class="cta-banner reveal">
       <h2 class="cta-title">Let's build something <span>scalable</span>.</h2>
-      <p class="cta-sub">Open to Java Full Stack Developer and backend-focused engineering opportunities at product-based companies and MNCs. Reach out directly via email, phone, or LinkedIn.</p>
+      <p class="cta-sub">Open to Java Full Stack Developer and backend-focused engineering opportunities. Reach out directly via email, phone, or LinkedIn.</p>
       <div class="cta-actions">
         <a href="mailto:poojaparmar8902@gmail.com" class="btn btn-primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1931,8 +1992,8 @@
         <a href="https://github.com/Pooja-Parmar89" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
           GitHub
         </a>
-        <a href="Pooja_Parmar_Software_Developer.pdf" download="Pooja_Parmar_Resume.pdf" class="btn btn-accent">
-          Download Resume
+        <a href="https://drive.google.com/file/d/19Z7Z8o-K8ss3bOJUsO40OdHKqjRhh4Ny/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+          View / Download Resume
         </a>
       </div>
     </div>
@@ -1957,7 +2018,7 @@
 
   function updateThemeUI(theme) {
     htmlEl.setAttribute('data-theme', theme);
-    localStorage.setItem('pp-portfolio-theme', theme);
+    try { localStorage.setItem('pp-portfolio-theme', theme); } catch (e) {}
     themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
     themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
   }
